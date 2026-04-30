@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Control Financiero Cristóbal 2026</title>
+<style>
+:root{
+  --bg:#f7f4ef; --sheet:#ffffff; --ink:#1d1d1f; --muted:#6b7280;
+  --blue:#a4c2f4; --yellow:#ffe599; --purple:#b4a7d6; --pink:#c27ba0;
+  --rose:#cd8eaf; --green:#b6d7a8; --orange:#f9cb9c; --line:#d9d6cf;
+  --danger:#e06666; --shadow:0 10px 30px rgba(20,20,30,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#fff9ef 0%,#f4f1ea 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
+.app{max-width:1280px;margin:auto;padding:14px 14px 92px}
+.top{position:sticky;top:0;z-index:20;background:rgba(247,244,239,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px 14px;margin:0 -14px 12px}
+.title{font-weight:900;font-size:22px;letter-spacing:-.4px}
+.subtitle{font-size:13px;color:var(--muted);margin-top:3px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:10px 0 2px;scrollbar-width:none}
+.tabs button{border:1px solid #ddd5c8;background:#fff;border-radius:999px;padding:9px 14px;font-weight:800;white-space:nowrap;color:#433;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.tabs button.active{background:#1f1f1f;color:#fff;border-color:#1f1f1f}
+.card{background:var(--sheet);border:1px solid #e5e0d6;border-radius:22px;box-shadow:var(--shadow);padding:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{border:1px solid #e7e2d8;border-radius:18px;padding:13px;background:#fff}
+.kpi .label{font-size:12px;color:var(--muted);font-weight:800;text-transform:uppercase}
+.kpi .value{font-size:23px;font-weight:950;margin-top:6px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:5px;min-width:130px;flex:1}
+label{font-size:12px;color:#565656;font-weight:800}
+input,select,textarea{width:100%;border:1px solid #d6d1c8;border-radius:12px;padding:10px 11px;font-size:15px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:20px;height:20px;accent-color:#111}
+button.action{border:0;border-radius:13px;padding:10px 13px;font-weight:900;background:#1d1d1f;color:white}
+button.secondary{background:#fff;color:#111;border:1px solid #d6d1c8}
+button.danger{background:var(--danger)}
+.sectionTitle{font-weight:950;border-radius:12px;padding:10px 12px;margin:10px 0 8px;border:1px solid rgba(0,0,0,.07);letter-spacing:.2px}
+.blue{background:var(--blue)} .yellow{background:var(--yellow)} .purple{background:var(--purple)}
+.pink{background:var(--pink);color:white}.rose{background:var(--rose);color:white}.green{background:var(--green)}.orange{background:var(--orange)}
+.tableWrap{overflow:auto;border:1px solid #e2ddd3;border-radius:14px;background:#fff}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;font-size:13px}
+th,td{border-right:1px solid #e4ded4;border-bottom:1px solid #e4ded4;padding:8px;vertical-align:middle}
+th{background:#f1eee8;font-weight:950;text-align:left;position:sticky;top:0;z-index:1}
+tr:last-child td{border-bottom:0} th:last-child,td:last-child{border-right:0}
+td input,td select{font-size:13px;padding:7px;border-radius:9px}
+.monthHead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{display:inline-flex;padding:8px 12px;border-radius:12px;background:#111;color:white;font-weight:950}
+.sheetLayout{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.chartBox{height:240px;border:1px solid #e4ded4;border-radius:18px;padding:12px;background:#fff;margin-top:10px}
+canvas{width:100%;height:100%}
+.footerNav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid #ddd;padding:8px 10px;display:none;gap:8px;z-index:30}
+.footerNav button{flex:1;border:0;background:#f0ece4;border-radius:14px;padding:9px 4px;font-size:11px;font-weight:900}
+.footerNav button.active{background:#111;color:white}
+.note{font-size:12px;color:var(--muted);line-height:1.35}
+.hide{display:none!important}
+@media(max-width:820px){
+  .app{padding:12px 10px 86px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sheetLayout{grid-template-columns:1fr}
+  .tabs{display:none}.footerNav{display:flex}
+  .title{font-size:20px}.kpi .value{font-size:19px}
+  .card{border-radius:18px;padding:12px}
+  .tableWrap{margin-left:-4px;margin-right:-4px;border-radius:12px}
+}
+@media(max-width:450px){.grid{grid-template-columns:1fr 1fr}.field{min-width:120px} table{min-width:680px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="title">Control Financiero Cristóbal 2026</div>
+    <div class="subtitle">Versión web tipo app, basada en el Excel: ingresos, gastos, objetivos, ahorro, inversión, gráficos y resumen anual.</div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <main id="view"></main>
+</div>
+<div class="footerNav" id="footerNav"></div>
+<script>
+const CATEGORIES = ["Transporte", "Alimentación", "Restaurantes", "Comida a domicilio", "Bares", "Ropa", "Belleza", "Gasolina", "Hogar", "Tarjeta de crédito", "Ocio", "Pequeñas compras", "Tasas/Impuestos", "Viajes/vacaciones", "Tecnología", "Reparaciones", "Salud", "Higiene", "Cursos/Formación/Trabajo", "Mascotas", "Familia", "Otros", "Categoria 1", "Categoría 2", "Categoría 3", "Categoría 4", "Categoría 5", "Categoría 6"];
+const METHODS = ["Tarjeta de débito", "Tarjeta de crédito", "Efectivo", "Tarjeta común", "Transferencia"];
+const MONTHS = ["ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO", "JULIO", "AGOSTO", "SEPTIEMBRE", "OCTUBRE", "NOVIEMBRE", "DICIEMBRE"];
+const money = n => (Number(n)||0).toLocaleString('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0});
+const num = v => Number(String(v??'').replace(/[^\d.-]/g,''))||0;
+const uid = () => Math.random().toString(36).slice(2,9);
+const defaultMonth = () => ({
+  objetivos:Array.from({length:7},(_,i)=>({id:uid(),concepto:i===0?'Objetivo 1':'',ok:false})),
+  ingresos:Array.from({length:9},()=>({id:uid(),concepto:'',esperado:0,real:0})),
+  fijos:Array.from({length:28},()=>({id:uid(),concepto:'',esperado:0,real:0,metodo:METHODS[0]||'',fecha:'',pagado:false})),
+  ahorroInv:Array.from({length:8},()=>({id:uid(),concepto:'',categoria:'Ahorro',cantidad:0})),
+  variables:[],
+  saldoAnterior:0
+});
+const defaultState = () => ({
+  year:2026,
+  sueldo:0,
+  categories:[...CATEGORIES],
+  methods:[...METHODS],
+  months:Object.fromEntries(MONTHS.map(m=>[m,defaultMonth()])),
+});
+let state = JSON.parse(localStorage.getItem('finanzasCristobal2026')||'null') || defaultState();
+let active = 'RESUMEN';
+function save(){localStorage.setItem('finanzasCristobal2026',JSON.stringify(state));}
+function total(arr,key){return arr.reduce((s,x)=>s+num(x[key]),0)}
+function calcMonth(m){
+ const d=state.months[m];
+ const ingresos=total(d.ingresos,'real');
+ const ingEsp=total(d.ingresos,'esperado');
+ const fijos=total(d.fijos,'real');
+ const fijosEsp=total(d.fijos,'esperado');
+ const variables=d.variables.reduce((s,x)=>s+num(x.cantidad),0);
+ const ahorro=d.ahorroInv.filter(x=>x.categoria==='Ahorro').reduce((s,x)=>s+num(x.cantidad),0);
+ const inversion=d.ahorroInv.filter(x=>x.categoria==='Inversión').reduce((s,x)=>s+num(x.cantidad),0);
+ const totalGastos=fijos+variables+ahorro+inversion;
+ const disponible=ingresos+num(d.saldoAnterior)-totalGastos;
+ const objetivos=d.objetivos.filter(x=>x.ok).length;
+ return {ingresos,ingEsp,fijos,fijosEsp,variables,ahorro,inversion,totalGastos,disponible,objetivos};
+}
+function annual(){
+ return MONTHS.map(m=>({mes:m,...calcMonth(m)}));
+}
+function renderTabs(){
+ const items=['RESUMEN','INICIO',...MONTHS];
+ tabs.innerHTML=items.map(x=>`<button onclick="go('${x}')" class="${active===x?'active':''}">${x}</button>`).join('');
+ footerNav.innerHTML=['RESUMEN','INICIO','ENERO','ABRIL','JULIO','DICIEMBRE'].map(x=>`<button onclick="go('${x}')" class="${active===x?'active':''}">${x}</button>`).join('');
+}
+function go(x){active=x;render();}
+function render(){renderTabs(); if(active==='RESUMEN') renderResumen(); else if(active==='INICIO') renderInicio(); else renderMonth(active);}
+function input(path,val){let p=path.split('.'), o=state; for(let i=0;i<p.length-1;i++) o=o[p[i]]; o[p.at(-1)]=val; save(); render();}
+function inputNoRender(path,val){let p=path.split('.'), o=state; for(let i=0;i<p.length-1;i++) o=o[p[i]]; o[p.at(-1)]=val; save();}
+function renderInicio(){
+ view.innerHTML=`
+ <div class="card">
+   <div class="sectionTitle yellow">PERSONALIZA TU PRESUPUESTO</div>
+   <p class="note">Todo lo que personalices aquí se traslada automáticamente al resto de la app.</p>
+   <div class="row">
+     <div class="field"><label>Año</label><input type="number" value="${state.year}" onchange="input('year',num(this.value))"></div>
+     <div class="field"><label>Sueldo base mensual</label><input inputmode="numeric" value="${state.sueldo}" onchange="input('sueldo',num(this.value))"></div>
+     <button class="action secondary" onclick="downloadBackup()">Exportar respaldo</button>
+     <label class="action secondary" style="cursor:pointer">Importar respaldo<input type="file" accept=".json" class="hide" onchange="importBackup(this.files[0])"></label>
+   </div>
+ </div>
+ <div class="sheetLayout">
+  <div class="card"><div class="sectionTitle purple">MÉTODOS DE PAGO</div>${editableList('methods')}</div>
+  <div class="card"><div class="sectionTitle blue">CATEGORÍAS DE GASTOS VARIABLES</div>${editableList('categories')}</div>
+ </div>`;
+}
+function editableList(key){
+ return `<div class="tableWrap"><table><thead><tr><th>Nombre</th><th style="width:80px">Acción</th></tr></thead><tbody>
+ ${state[key].map((x,i)=>`<tr><td><input value="${x}" onchange="state.${key}[${i}]=this.value;save();render()"></td><td><button class="action danger" onclick="state.${key}.splice(${i},1);save();render()">Borrar</button></td></tr>`).join('')}
+ </tbody></table></div><br><button class="action" onclick="state.${key}.push('Nuevo');save();render()">+ Agregar</button>`;
+}
+function renderResumen(){
+ const rows=annual();
+ const totals={
+  ingresos:rows.reduce((s,x)=>s+x.ingresos,0), gastos:rows.reduce((s,x)=>s+x.totalGastos,0),
+  ahorro:rows.reduce((s,x)=>s+x.ahorro,0), inversion:rows.reduce((s,x)=>s+x.inversion,0)
+ };
+ view.innerHTML=`
+ <div class="card">
+   <div class="sectionTitle yellow">RESUMEN FINANCIERO</div>
+   <div class="grid">
+    <div class="kpi"><div class="label">Ingresos año</div><div class="value">${money(totals.ingresos)}</div></div>
+    <div class="kpi"><div class="label">Gastos año</div><div class="value">${money(totals.gastos)}</div></div>
+    <div class="kpi"><div class="label">Ahorros</div><div class="value">${money(totals.ahorro)}</div></div>
+    <div class="kpi"><div class="label">Inversiones</div><div class="value">${money(totals.inversion)}</div></div>
+   </div>
+   <div class="chartBox"><canvas id="annualChart"></canvas></div>
+ </div>
+ <div class="card">
+  <div class="sectionTitle blue">TABLA ANUAL</div>
+  <div class="tableWrap"><table><thead><tr><th>Mes</th><th>Ingresos</th><th>Gastos fijos</th><th>Variables</th><th>Ahorro</th><th>Inversión</th><th>Total gastos</th><th>Disponible</th></tr></thead>
+  <tbody>${rows.map(r=>`<tr><td><b>${r.mes}</b></td><td>${money(r.ingresos)}</td><td>${money(r.fijos)}</td><td>${money(r.variables)}</td><td>${money(r.ahorro)}</td><td>${money(r.inversion)}</td><td>${money(r.totalGastos)}</td><td><b>${money(r.disponible)}</b></td></tr>`).join('')}</tbody></table></div>
+ </div>
+ <div class="card"><div class="sectionTitle rose">CATEGORÍA DE GASTOS</div><div class="chartBox"><canvas id="catAnnual"></canvas></div></div>`;
+ setTimeout(()=>{drawAnnual(rows);drawCatAnnual();},20);
+}
+function renderMonth(m){
+ const d=state.months[m], c=calcMonth(m), ix=MONTHS.indexOf(m)+1;
+ view.innerHTML=`
+ <div class="card monthHead">
+   <div><span class="badge">${m}</span><div class="note">Hoja mensual basada en el Excel: objetivos, ingresos, gastos fijos, variables, ahorro, inversión y seguimiento.</div></div>
+   <div class="row"><button class="action secondary" onclick="go('RESUMEN')">Resumen anual</button><button class="action" onclick="addVariable('${m}')">+ Gasto rápido</button></div>
+ </div>
+ <div class="card"><div class="sectionTitle yellow">RESUMEN</div><div class="grid">
+  <div class="kpi"><div class="label">T. disponible</div><div class="value">${money(c.ingresos)}</div></div>
+  <div class="kpi"><div class="label">Gastos</div><div class="value">${money(c.totalGastos)}</div></div>
+  <div class="kpi"><div class="label">Restante</div><div class="value">${money(c.disponible)}</div></div>
+  <div class="kpi"><div class="label">Objetivos cumplidos</div><div class="value">${c.objetivos}/${d.objetivos.length}</div></div>
+ </div><div class="chartBox"><canvas id="monthChart"></canvas></div></div>
+ <div class="sheetLayout">
+  <div>${sectionObjetivos(m)}${sectionIngresos(m)}${sectionAhorro(m)}</div>
+  <div>${sectionFijos(m)}${sectionTotales(m)}</div>
+ </div>
+ ${sectionVariables(m)}`;
+ setTimeout(()=>drawMonth(m),20);
+}
+function sectionObjetivos(m){const arr=state.months[m].objetivos;return `<div class="card"><div class="sectionTitle blue">OBJETIVOS FINANCIEROS DEL MES</div><div class="tableWrap"><table><thead><tr><th>Concepto</th><th style="width:60px">✔</th></tr></thead><tbody>${arr.map((x,i)=>`<tr><td><input value="${x.concepto}" onchange="inputNoRender('months.${m}.objetivos.${i}.concepto',this.value)"></td><td><input type="checkbox" ${x.ok?'checked':''} onchange="input('months.${m}.objetivos.${i}.ok',this.checked)"></td></tr>`).join('')}</tbody></table></div></div>`}
+function sectionIngresos(m){const arr=state.months[m].ingresos;return `<div class="card"><div class="sectionTitle purple">INGRESOS</div><div class="tableWrap"><table><thead><tr><th>Concepto</th><th>Cantidad esperada</th><th>Cantidad recibida</th></tr></thead><tbody>${arr.map((x,i)=>`<tr><td><input value="${x.concepto}" onchange="inputNoRender('months.${m}.ingresos.${i}.concepto',this.value)"></td><td><input inputmode="numeric" value="${x.esperado}" onchange="input('months.${m}.ingresos.${i}.esperado',num(this.value))"></td><td><input inputmode="numeric" value="${x.real}" onchange="input('months.${m}.ingresos.${i}.real',num(this.value))"></td></tr>`).join('')}<tr><td><b>Total ingresos</b></td><td>${money(total(arr,'esperado'))}</td><td>${money(total(arr,'real'))}</td></tr></tbody></table></div></div>`}
+function sectionFijos(m){const arr=state.months[m].fijos;return `<div class="card"><div class="sectionTitle orange">GASTOS FIJOS</div><div class="tableWrap"><table><thead><tr><th>Concepto</th><th>Esperado</th><th>Real</th><th>Método</th><th>Fecha</th><th>Pagado</th></tr></thead><tbody>${arr.map((x,i)=>`<tr><td><input value="${x.concepto}" onchange="inputNoRender('months.${m}.fijos.${i}.concepto',this.value)"></td><td><input inputmode="numeric" value="${x.esperado}" onchange="input('months.${m}.fijos.${i}.esperado',num(this.value))"></td><td><input inputmode="numeric" value="${x.real}" onchange="input('months.${m}.fijos.${i}.real',num(this.value))"></td><td><select onchange="inputNoRender('months.${m}.fijos.${i}.metodo',this.value)">${state.methods.map(mm=>`<option ${x.metodo===mm?'selected':''}>${mm}</option>`).join('')}</select></td><td><input type="date" value="${x.fecha}" onchange="inputNoRender('months.${m}.fijos.${i}.fecha',this.value)"></td><td><input type="checkbox" ${x.pagado?'checked':''} onchange="input('months.${m}.fijos.${i}.pagado',this.checked)"></td></tr>`).join('')}<tr><td><b>Total</b></td><td>${money(total(arr,'esperado'))}</td><td>${money(total(arr,'real'))}</td><td colspan="3"></td></tr></tbody></table></div></div>`}
+function sectionAhorro(m){const arr=state.months[m].ahorroInv;return `<div class="card"><div class="sectionTitle green">AHORRO E INVERSIÓN</div><div class="tableWrap"><table><thead><tr><th>Concepto</th><th>Categoría</th><th>Cantidad</th></tr></thead><tbody>${arr.map((x,i)=>`<tr><td><input value="${x.concepto}" onchange="inputNoRender('months.${m}.ahorroInv.${i}.concepto',this.value)"></td><td><select onchange="input('months.${m}.ahorroInv.${i}.categoria',this.value)"><option ${x.categoria==='Ahorro'?'selected':''}>Ahorro</option><option ${x.categoria==='Inversión'?'selected':''}>Inversión</option></select></td><td><input inputmode="numeric" value="${x.cantidad}" onchange="input('months.${m}.ahorroInv.${i}.cantidad',num(this.value))"></td></tr>`).join('')}</tbody></table></div></div>`}
+function sectionVariables(m){const arr=state.months[m].variables;return `<div class="card"><div class="sectionTitle rose">SEGUIMIENTO GASTOS VARIABLES</div><div class="tableWrap"><table><thead><tr><th>Concepto</th><th>Fecha</th><th>Categoría</th><th>Método de pago</th><th>Cantidad</th><th>Observaciones</th><th></th></tr></thead><tbody>${arr.map((x,i)=>`<tr><td><input value="${x.concepto}" onchange="inputNoRender('months.${m}.variables.${i}.concepto',this.value)"></td><td><input type="date" value="${x.fecha}" onchange="inputNoRender('months.${m}.variables.${i}.fecha',this.value)"></td><td><select onchange="input('months.${m}.variables.${i}.categoria',this.value)">${state.categories.map(c=>`<option ${x.categoria===c?'selected':''}>${c}</option>`).join('')}</select></td><td><select onchange="inputNoRender('months.${m}.variables.${i}.metodo',this.value)">${state.methods.map(mm=>`<option ${x.metodo===mm?'selected':''}>${mm}</option>`).join('')}</select></td><td><input inputmode="numeric" value="${x.cantidad}" onchange="input('months.${m}.variables.${i}.cantidad',num(this.value))"></td><td><input value="${x.obs||''}" onchange="inputNoRender('months.${m}.variables.${i}.obs',this.value)"></td><td><button class="action danger" onclick="state.months['${m}'].variables.splice(${i},1);save();render()">Borrar</button></td></tr>`).join('')}</tbody></table></div><br><button class="action" onclick="addVariable('${m}')">+ Agregar gasto variable</button></div>`}
+function sectionTotales(m){const c=calcMonth(m);return `<div class="card"><div class="sectionTitle pink">GASTOS TOTALES</div><div class="tableWrap"><table><tbody><tr><td>Gastos fijos</td><td>${money(c.fijos)}</td></tr><tr><td>Ahorros</td><td>${money(c.ahorro)}</td></tr><tr><td>Inversión</td><td>${money(c.inversion)}</td></tr><tr><td>Variables</td><td>${money(c.variables)}</td></tr><tr><td><b>TOTAL</b></td><td><b>${money(c.totalGastos)}</b></td></tr></tbody></table></div><div class="chartBox"><canvas id="catChart"></canvas></div></div>`}
+function addVariable(m){state.months[m].variables.push({id:uid(),concepto:'',fecha:new Date().toISOString().slice(0,10),categoria:state.categories[0]||'',metodo:state.methods[0]||'',cantidad:0,obs:''});save();render();}
+function drawBar(canvas, labels, values, color){
+ const ctx=canvas.getContext('2d'), w=canvas.width=canvas.clientWidth*2, h=canvas.height=canvas.clientHeight*2;
+ ctx.clearRect(0,0,w,h); ctx.scale(2,2); const W=canvas.clientWidth,H=canvas.clientHeight,p=30,max=Math.max(...values,1);
+ ctx.font='11px -apple-system, Arial'; ctx.fillStyle='#666'; ctx.strokeStyle='#eee';
+ for(let i=0;i<4;i++){let y=H-p-(H-p*2)*i/3;ctx.beginPath();ctx.moveTo(p,y);ctx.lineTo(W/2,y);ctx.stroke();}
+ const bw=(W/2-p*2)/values.length*.65; labels.forEach((l,i)=>{let x=p+i*((W/2-p*2)/labels.length)+8, bh=(H-p*2)*(values[i]/max);ctx.fillStyle=color;ctx.fillRect(x,H-p-bh,bw,bh);ctx.fillStyle='#555';ctx.fillText(l.slice(0,3),x,H-9);});
+}
+function drawPie(canvas, labels, values){
+ const ctx=canvas.getContext('2d'), w=canvas.width=canvas.clientWidth*2, h=canvas.height=canvas.clientHeight*2; ctx.clearRect(0,0,w,h); ctx.scale(2,2);
+ const W=canvas.clientWidth,H=canvas.clientHeight,total=values.reduce((a,b)=>a+b,0)||1, cx=Math.min(W*.32,120), cy=H/2, r=Math.min(H*.36,W*.25);
+ const cols=['#a4c2f4','#ffd966','#b4a7d6','#c27ba0','#b6d7a8','#f9cb9c','#cd8eaf','#999'];
+ let a=-Math.PI/2; values.forEach((v,i)=>{let b=a+Math.PI*2*v/total;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,a,b);ctx.closePath();ctx.fillStyle=cols[i%cols.length];ctx.fill();a=b;});
+ ctx.font='12px -apple-system, Arial'; labels.forEach((l,i)=>{ctx.fillStyle=cols[i%cols.length];ctx.fillRect(W*.55,24+i*20,10,10);ctx.fillStyle='#333';ctx.fillText(`${l}: ${money(values[i])}`,W*.55+16,34+i*20);});
+}
+function drawAnnual(rows){
+ const c=document.getElementById('annualChart'); if(!c)return; drawBar(c, rows.map(r=>r.mes), rows.map(r=>r.totalGastos),'#c27ba0');
+}
+function drawCatAnnual(){
+ const data={}; MONTHS.forEach(m=>state.months[m].variables.forEach(x=>data[x.categoria]=(data[x.categoria]||0)+num(x.cantidad)));
+ let entries=Object.entries(data).sort((a,b)=>b[1]-a[1]).slice(0,8); if(!entries.length) entries=[['Sin datos',1]];
+ drawPie(document.getElementById('catAnnual'),entries.map(x=>x[0]),entries.map(x=>x[1]));
+}
+function drawMonth(m){
+ const c=calcMonth(m); drawPie(document.getElementById('monthChart'),['Fijos','Variables','Ahorro','Inversión'],[c.fijos,c.variables,c.ahorro,c.inversion]);
+ const data={}; state.months[m].variables.forEach(x=>data[x.categoria]=(data[x.categoria]||0)+num(x.cantidad));
+ let entries=Object.entries(data).sort((a,b)=>b[1]-a[1]).slice(0,8); if(!entries.length) entries=[['Sin datos',1]];
+ drawPie(document.getElementById('catChart'),entries.map(x=>x[0]),entries.map(x=>x[1]));
+}
+function downloadBackup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='respaldo-finanzas-cristobal-2026.json';a.click();}
+function importBackup(file){if(!file)return;const r=new FileReader();r.onload=()=>{try{state=JSON.parse(r.result);save();render()}catch(e){alert('Archivo no válido')}};r.readAsText(file);}
+render();
+</script>
+</body>
+</html>
